@@ -1,0 +1,26 @@
+{
+	# log tailscale {
+	# 	level debug
+	# }
+
+	tailscale {
+		webui true
+		tags tag:server
+		ephemeral false
+	}
+
+}
+
+*.dev.jfjf.dk {
+	bind tailscale/dev-proxy
+
+    tls {
+        dns cloudflare {env.CF_API_TOKEN}
+    }
+
+	reverse_proxy http://hombook-air-2024:9090 {
+	    # transport tailscale hombook-air-2024
+	}
+
+	# respond "Hello, World!"
+}

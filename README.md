@@ -1,0 +1,2 @@
+- https://github.com/tailscale/caddy-tailscale
+- https://github.com/caddy-dns/cloudflare
