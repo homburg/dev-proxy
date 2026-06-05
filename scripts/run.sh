@@ -4,7 +4,10 @@ set -x
 
 set -eou pipefail
 
-export CF_API_TOKEN="$(op read "op://agurkecluster/cloudflare-api-token-secret/api-token")"
-export TS_AUTHKEY="$(op read "op://Private/caddy tailscale dev-proxy auth key/password")"
+: "${CF_API_TOKEN:?Set CF_API_TOKEN}"
+: "${TS_AUTHKEY:?Set TS_AUTHKEY}"
+
+export CF_API_TOKEN
+export TS_AUTHKEY
 
 ./caddy run --config ./Caddyfile
