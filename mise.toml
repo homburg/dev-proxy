@@ -1,0 +1,3 @@
+[tasks.proxy]
+description = "Run the dev proxy, reading secrets from 1Password at runtime"
+run = "./scripts/run-with-op.sh"
